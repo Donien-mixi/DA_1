@@ -1,0 +1,92 @@
+# Cấu hình triển khai chính thức trên Raspberry Pi 5 (4GB RAM, thuần CPU) + Camera NoIR + IR 850nm
+profile: "default_rpi5"
+
+capture:
+  backend: "picamera2"        # picamera2 (CSI NoIR) | opencv (USB IR UVC)
+  device_id: 0
+  video_path: null
+  width: 640
+  height: 480
+  target_fps: 30
+  threaded: true
+  flip_horizontal: false
+
+preprocess:
+  inference_width: 384        # Tối ưu tốc độ CPU Cortex-A76 trên RPi 5 (mục tiêu ≥ 20 FPS)
+  enable_clahe: true          # Ổn định tương phản ngày/đêm cho Camera NoIR + IR 850nm
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: 8
+
+perception:
+  backend: "mediapipe"
+  model_path: "models/face_landmarker.task"
+  min_face_detection_confidence: 0.5
+  min_face_presence_confidence: 0.5
+  min_tracking_confidence: 0.5
+  num_faces: 1
+
+geometry:
+  one_euro_min_cutoff: 1.0
+  one_euro_beta: 0.08
+  one_euro_d_cutoff: 1.0
+  pose_yaw_compensation_start_deg: 12.0
+  pose_yaw_eye_suppress_deg: 26.0
+  perclos_window_sec: 60.0
+
+calibration:
+  enabled: true
+  duration_sec: 8.0
+  timeout_sec: 15.0
+  min_valid_samples: 40
+  max_calib_yaw_deg: 18.0
+  max_calib_pitch_deg: 18.0
+  ear_trim_low_ratio: 0.15
+  k_ear_enter: 0.74
+  ear_hysteresis_margin: 0.025
+  min_ear_thresh: 0.14
+  max_ear_thresh: 0.27
+  delta_mar_enter: 0.24
+  mar_hysteresis_margin: 0.05
+  min_mar_thresh: 0.42
+  max_mar_thresh: 0.75
+
+thresholds_fallback:
+  ear_enter: 0.21
+  ear_exit: 0.235
+  mar_enter: 0.52
+  mar_exit: 0.45
+  yaw_delta_deg: 28.0
+  yaw_exit_deg: 22.0
+  pitch_down_deg: -18.0
+  pitch_down_exit_deg: -13.0
+  pitch_up_deg: 22.0
+  pitch_up_exit_deg: 17.0
+
+events:
+  mode: "proposed_adaptive"
+  drowsy_eye_duration_sec: 1.5
+  yawn_duration_sec: 2.0
+  yawn_min_continuity_ratio: 0.85
+  yawn_max_oscillation_std: 0.14
+  distraction_duration_sec: 2.2
+  perclos_alert_threshold: 0.30
+  perclos_min_elapsed_sec: 30.0
+  face_lost_grace_sec: 0.5
+  face_lost_alert_sec: 3.0
+  cooldown_sec: 3.0
+  baseline_assumed_fps: 30.0
+
+alerts:
+  backend: "aplay"            # Cảnh báo âm thanh offline trên Raspberry Pi 5
+  cooldown_sec: 3.0
+  audio_dir: "assets/audio"
+
+logging:
+  output_dir: "logs"
+  enable_jsonl: true
+  record_raw_video: false
+
+visualization:
+  show_window: false          # Headless mặc định trên Pi 5 để không tốn CPU cho GUI
+  window_name: "DA_1 DMS (RPi 5)"
+  draw_landmarks: false

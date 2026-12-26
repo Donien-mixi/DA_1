@@ -1,0 +1,54 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# OS & Office Temporary Files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+
+# Privacy-Sensitive Raw Media & Datasets (Nghị định 13/2023/NĐ-CP)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.h264
+
+# Large Model Weights (track links & SHA256 in models/README.md instead)
+models/**/*.onnx
+models/**/*.task
+models/**/*.tflite
+models/**/*.pth
+models/**/*.pt
+models/**/*.hef
+models/**/*.bin
+
+# Runtime Logs & Raw High-Volume Benchmark Dumps
+logs/*
+!logs/.gitkeep
+benchmarks/raw/*
+!benchmarks/raw/.gitkeep
+*.jsonl
+*.log

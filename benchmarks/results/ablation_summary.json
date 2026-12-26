@@ -1,0 +1,662 @@
+{
+  "generated_at": "2026-12-26T20:35:01",
+  "manifest": "data\\metadata\\manifest_synthetic.csv",
+  "split": "test",
+  "split_counts": {
+    "val": 4,
+    "test": 8
+  },
+  "modes": {
+    "baseline_frame_count": {
+      "description": "Ngưỡng cứng + đếm frame (Baseline cũ)",
+      "overall": {
+        "clips": 8,
+        "total_minutes": 48.0,
+        "tp": 14,
+        "fn": 26,
+        "fp": 34,
+        "event_recall": 0.35,
+        "precision": 0.2917,
+        "fpr_per_hour": 42.5,
+        "latency_p50_sec": 1.921,
+        "latency_p95_sec": 2.76,
+        "per_event_type": {
+          "DROWSY_EYE": {
+            "tp": 10,
+            "fn": 6,
+            "fp": 34,
+            "recall": 0.625,
+            "fpr_per_hour": 42.5
+          },
+          "YAWN": {
+            "tp": 0,
+            "fn": 8,
+            "fp": 0,
+            "recall": 0.0,
+            "fpr_per_hour": 0.0
+          },
+          "DISTRACTION_HEAD": {
+            "tp": 4,
+            "fn": 12,
+            "fp": 0,
+            "recall": 0.25,
+            "fpr_per_hour": 0.0
+          }
+        }
+      },
+      "by_lighting": {
+        "day": {
+          "clips": 6,
+          "total_minutes": 36.0,
+          "tp": 14,
+          "fn": 16,
+          "fp": 34,
+          "event_recall": 0.4667,
+          "precision": 0.2917,
+          "fpr_per_hour": 56.667,
+          "latency_p50_sec": 1.921,
+          "latency_p95_sec": 2.76,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 10,
+              "fn": 2,
+              "fp": 34,
+              "recall": 0.8333,
+              "fpr_per_hour": 56.667
+            },
+            "YAWN": {
+              "tp": 0,
+              "fn": 6,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 4,
+              "fn": 8,
+              "fp": 0,
+              "recall": 0.3333,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "ir_night": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 0,
+          "fn": 10,
+          "fp": 0,
+          "event_recall": 0.0,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 0.0,
+          "latency_p95_sec": 0.0,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 0,
+              "fn": 4,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 0,
+              "fn": 4,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        }
+      },
+      "by_glasses": {
+        "none": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 8,
+          "fn": 2,
+          "fp": 0,
+          "event_recall": 0.8,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 2.272,
+          "latency_p95_sec": 2.767,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "prescription": {
+          "clips": 4,
+          "total_minutes": 24.0,
+          "tp": 4,
+          "fn": 16,
+          "fp": 34,
+          "event_recall": 0.2,
+          "precision": 0.1053,
+          "fpr_per_hour": 85.0,
+          "latency_p50_sec": 1.497,
+          "latency_p95_sec": 1.912,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 4,
+              "fn": 4,
+              "fp": 34,
+              "recall": 0.5,
+              "fpr_per_hour": 85.0
+            },
+            "YAWN": {
+              "tp": 0,
+              "fn": 4,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 0,
+              "fn": 8,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "sunglasses": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 2,
+          "fn": 8,
+          "fp": 0,
+          "event_recall": 0.2,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 2.393,
+          "latency_p95_sec": 2.398,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 2,
+              "fn": 2,
+              "fp": 0,
+              "recall": 0.5,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 0,
+              "fn": 4,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        }
+      }
+    },
+    "fixed_monotonic": {
+      "description": "Ngưỡng cứng + time.monotonic()",
+      "overall": {
+        "clips": 8,
+        "total_minutes": 48.0,
+        "tp": 38,
+        "fn": 2,
+        "fp": 117,
+        "event_recall": 0.95,
+        "precision": 0.2452,
+        "fpr_per_hour": 146.25,
+        "latency_p50_sec": 2.233,
+        "latency_p95_sec": 2.345,
+        "per_event_type": {
+          "DROWSY_EYE": {
+            "tp": 16,
+            "fn": 0,
+            "fp": 117,
+            "recall": 1.0,
+            "fpr_per_hour": 146.25
+          },
+          "YAWN": {
+            "tp": 8,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "fpr_per_hour": 0.0
+          },
+          "DISTRACTION_HEAD": {
+            "tp": 14,
+            "fn": 2,
+            "fp": 0,
+            "recall": 0.875,
+            "fpr_per_hour": 0.0
+          }
+        }
+      },
+      "by_lighting": {
+        "day": {
+          "clips": 6,
+          "total_minutes": 36.0,
+          "tp": 28,
+          "fn": 2,
+          "fp": 111,
+          "event_recall": 0.9333,
+          "precision": 0.2014,
+          "fpr_per_hour": 185.0,
+          "latency_p50_sec": 2.232,
+          "latency_p95_sec": 2.354,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 12,
+              "fn": 0,
+              "fp": 111,
+              "recall": 1.0,
+              "fpr_per_hour": 185.0
+            },
+            "YAWN": {
+              "tp": 6,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 10,
+              "fn": 2,
+              "fp": 0,
+              "recall": 0.8333,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "ir_night": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 10,
+          "fn": 0,
+          "fp": 6,
+          "event_recall": 1.0,
+          "precision": 0.625,
+          "fpr_per_hour": 30.0,
+          "latency_p50_sec": 2.249,
+          "latency_p95_sec": 2.301,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 6,
+              "recall": 1.0,
+              "fpr_per_hour": 30.0
+            },
+            "YAWN": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        }
+      },
+      "by_glasses": {
+        "none": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "event_recall": 1.0,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 2.233,
+          "latency_p95_sec": 2.34,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "prescription": {
+          "clips": 4,
+          "total_minutes": 24.0,
+          "tp": 18,
+          "fn": 2,
+          "fp": 111,
+          "event_recall": 0.9,
+          "precision": 0.1395,
+          "fpr_per_hour": 277.5,
+          "latency_p50_sec": 2.239,
+          "latency_p95_sec": 2.322,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 8,
+              "fn": 0,
+              "fp": 111,
+              "recall": 1.0,
+              "fpr_per_hour": 277.5
+            },
+            "YAWN": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 6,
+              "fn": 2,
+              "fp": 0,
+              "recall": 0.75,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "sunglasses": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 10,
+          "fn": 0,
+          "fp": 6,
+          "event_recall": 1.0,
+          "precision": 0.625,
+          "fpr_per_hour": 30.0,
+          "latency_p50_sec": 2.221,
+          "latency_p95_sec": 2.337,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 6,
+              "recall": 1.0,
+              "fpr_per_hour": 30.0
+            },
+            "YAWN": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        }
+      }
+    },
+    "proposed_adaptive": {
+      "description": "Auto-Calibration + Pose-Aware EAR + One-Euro + Monotonic Hysteresis (Đề xuất)",
+      "overall": {
+        "clips": 8,
+        "total_minutes": 48.0,
+        "tp": 40,
+        "fn": 0,
+        "fp": 0,
+        "event_recall": 1.0,
+        "precision": 1.0,
+        "fpr_per_hour": 0.0,
+        "latency_p50_sec": 2.234,
+        "latency_p95_sec": 2.32,
+        "per_event_type": {
+          "DROWSY_EYE": {
+            "tp": 16,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "fpr_per_hour": 0.0
+          },
+          "YAWN": {
+            "tp": 8,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "fpr_per_hour": 0.0
+          },
+          "DISTRACTION_HEAD": {
+            "tp": 16,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "fpr_per_hour": 0.0
+          }
+        }
+      },
+      "by_lighting": {
+        "day": {
+          "clips": 6,
+          "total_minutes": 36.0,
+          "tp": 30,
+          "fn": 0,
+          "fp": 0,
+          "event_recall": 1.0,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 2.233,
+          "latency_p95_sec": 2.326,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 12,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 6,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 12,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "ir_night": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "event_recall": 1.0,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 2.249,
+          "latency_p95_sec": 2.301,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        }
+      },
+      "by_glasses": {
+        "none": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "event_recall": 1.0,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 2.233,
+          "latency_p95_sec": 2.301,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "prescription": {
+          "clips": 4,
+          "total_minutes": 24.0,
+          "tp": 20,
+          "fn": 0,
+          "fp": 0,
+          "event_recall": 1.0,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 2.248,
+          "latency_p95_sec": 2.296,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 8,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 8,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        },
+        "sunglasses": {
+          "clips": 2,
+          "total_minutes": 12.0,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "event_recall": 1.0,
+          "precision": 1.0,
+          "fpr_per_hour": 0.0,
+          "latency_p50_sec": 2.221,
+          "latency_p95_sec": 2.337,
+          "per_event_type": {
+            "DROWSY_EYE": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "YAWN": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            },
+            "DISTRACTION_HEAD": {
+              "tp": 4,
+              "fn": 0,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr_per_hour": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

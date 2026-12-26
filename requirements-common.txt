@@ -1,0 +1,5 @@
+# Core dependencies shared across Windows PC and Raspberry Pi 5 (Python 3.11)
+numpy>=1.26.0,<2.3.0
+PyYAML>=6.0.1
+scipy>=1.11.0
+pytest>=8.0.0

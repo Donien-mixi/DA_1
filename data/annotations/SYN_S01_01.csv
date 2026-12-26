@@ -1,0 +1,12 @@
+event_id,event_type,start_sec,end_sec,notes
+1,CALIBRATION,0.0,10.0,Neutral baseline
+2,HARD_NEGATIVE_MIRROR,25.0,26.8,Left mirror motorbike check 1.8s
+3,HARD_NEGATIVE_TALK,42.0,45.2,Animated talking / phone speaker
+4,HARD_NEGATIVE_MIRROR,125.0,126.9,Right mirror merge check 1.9s
+5,HARD_NEGATIVE_TALK,195.0,198.4,Conversation
+6,HARD_NEGATIVE_MIRROR,265.0,266.8,Busy intersection mirror scan 1.8s
+7,DROWSY_EYE,70.0,72.3,Microsleep 2.3s
+8,YAWN,150.0,152.9,Full sustained yawn 2.9s
+9,DISTRACTION_HEAD,220.0,223.2,Look down at phone 3.2s
+10,DROWSY_EYE,295.0,297.5,Microsleep 2.5s
+11,DISTRACTION_HEAD,330.0,333.1,Sustained head turn away 3.1s

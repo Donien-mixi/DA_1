@@ -1,0 +1,13 @@
+clip_id,subject_id,session_id,split,lighting,glasses,duration_sec,fps,source_relpath,annotation_relpath
+SYN_S01_01,S01,20261226_S01_s1,val,day,none,360.0,26.0,processed/synthetic_eval/SYN_S01_01.csv,annotations/SYN_S01_01.csv
+SYN_S01_02,S01,20261226_S01_s2,val,day,none,360.0,26.0,processed/synthetic_eval/SYN_S01_02.csv,annotations/SYN_S01_02.csv
+SYN_S02_01,S02,20261226_S02_s1,val,ir_night,prescription,360.0,18.0,processed/synthetic_eval/SYN_S02_01.csv,annotations/SYN_S02_01.csv
+SYN_S02_02,S02,20261226_S02_s2,val,ir_night,prescription,360.0,18.0,processed/synthetic_eval/SYN_S02_02.csv,annotations/SYN_S02_02.csv
+SYN_S03_01,S03,20261226_S03_s1,test,day,none,360.0,24.0,processed/synthetic_eval/SYN_S03_01.csv,annotations/SYN_S03_01.csv
+SYN_S03_02,S03,20261226_S03_s2,test,day,none,360.0,24.0,processed/synthetic_eval/SYN_S03_02.csv,annotations/SYN_S03_02.csv
+SYN_S04_01,S04,20261226_S04_s1,test,day,prescription,360.0,16.0,processed/synthetic_eval/SYN_S04_01.csv,annotations/SYN_S04_01.csv
+SYN_S04_02,S04,20261226_S04_s2,test,day,prescription,360.0,16.0,processed/synthetic_eval/SYN_S04_02.csv,annotations/SYN_S04_02.csv
+SYN_S05_01,S05,20261226_S05_s1,test,ir_night,prescription,360.0,14.0,processed/synthetic_eval/SYN_S05_01.csv,annotations/SYN_S05_01.csv
+SYN_S05_02,S05,20261226_S05_s2,test,ir_night,prescription,360.0,14.0,processed/synthetic_eval/SYN_S05_02.csv,annotations/SYN_S05_02.csv
+SYN_S06_01,S06,20261226_S06_s1,test,day,sunglasses,360.0,17.0,processed/synthetic_eval/SYN_S06_01.csv,annotations/SYN_S06_01.csv
+SYN_S06_02,S06,20261226_S06_s2,test,day,sunglasses,360.0,17.0,processed/synthetic_eval/SYN_S06_02.csv,annotations/SYN_S06_02.csv

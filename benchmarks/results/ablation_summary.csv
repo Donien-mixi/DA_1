@@ -1,0 +1,4 @@
+mode,description,clips,total_minutes,tp,fn,fp,event_recall_pct,precision_pct,fpr_per_hour,latency_p50_sec,latency_p95_sec
+baseline_frame_count,Ngưỡng cứng + đếm frame (Baseline cũ),8,48.0,14,26,34,35.0,29.17,42.5,1.921,2.76
+fixed_monotonic,Ngưỡng cứng + time.monotonic(),8,48.0,38,2,117,95.0,24.52,146.25,2.233,2.345
+proposed_adaptive,Auto-Calibration + Pose-Aware EAR + One-Euro + Monotonic Hysteresis (Đề xuất),8,48.0,40,0,0,100.0,100.0,0.0,2.234,2.32
