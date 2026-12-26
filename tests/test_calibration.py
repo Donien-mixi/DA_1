@@ -74,3 +74,25 @@ def test_fixed_mode_when_calibration_disabled() -> None:
     assert cal.is_ready is True
     assert cal.profile is not None
     assert cal.profile.mode == "fixed"
+
+
+def test_off_axis_dashboard_camera_calibration_learns_mount_angle() -> None:
+    """Regression test (from real DMD gA_1): off-center car camera at +24 deg yaw must calibrate cleanly."""
+    cal_cfg = CalibrationConfig(
+        duration_sec=5.0,
+        timeout_sec=10.0,
+        min_valid_samples=30,
+        max_calib_yaw_deg=38.0,
+        max_calib_pitch_deg=32.0,
+    )
+    cal = SubjectCalibrator(cal_cfg, FallbackThresholdsConfig())
+    prof = None
+    for i in range(160):
+        prof = cal.update(_make_metric(i / 30.0, ear=0.28, mar=0.01, yaw=24.5, pitch=14.0))
+        if prof is not None:
+            break
+    assert prof is not None
+    assert prof.mode == "auto"
+    assert abs(prof.yaw_baseline_deg - 24.5) < 0.5
+    assert abs(prof.pitch_baseline_deg - 14.0) < 0.5
+

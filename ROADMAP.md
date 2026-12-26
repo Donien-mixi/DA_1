@@ -44,8 +44,7 @@
   - [x] Ký duyệt Phiếu đăng ký & Đề cương chi tiết với ThS. Phan Đình Duy; GVHD xác nhận nội dung & kế hoạch ổn, chỉ đạo làm giải thuật trên PC trước.
   - [x] Khởi tạo bộ 11 Workspace Skills cục bộ tại `.agents/skills/` (bao gồm `dms-verified-build-loop` + `scripts/run_step_gate.py`).
   - [x] Khởi tạo `README.md`, `ROADMAP.md`, `HANDOFF.md`, `AGENTS.md`, `.gitignore` và cấu trúc thư mục dự án.
-  - [x] Khởi tạo Git repository (`git init`), tạo `requirements-common.txt`, `requirements-pc.txt`, `requirements-rpi5.txt`, `configs/*.yaml`, dựng `.venv` CPython 3.11.9 và tải `models/face_landmarker.task` (kèm SHA256).
-  - [ ] *(Cần sinh viên thao tác)* Kết nối remote GitHub private cho 2 thành viên và push commit đầu tiên.
+  - [x] Khởi tạo Git repository (`git init`), kết nối remote `https://github.com/Donien-mixi/DA_1` và push nhánh `main` sạch (đã chặn hoàn toàn `data/raw/`, `data/processed/`, `models/*.task`, `.venv/`).
 - **Definition of Done (DoD):** Đã PASS `run_step_gate.py` (`check_env_pc.py` + `test_config.py`).
 
 ---
@@ -91,13 +90,13 @@
 
 ### Phase 4 — Dữ liệu Kiểm thử & Đánh giá Định lượng Giải thuật *(Tuần 7–9 — PC → RPi 5)*
 *(Khớp Nội dung 3 trong Đề cương)*
-- **Trạng thái:** `Hoàn thành Hạ tầng & Kiểm chuẩn Tổng hợp (Chờ dữ liệu video thật YawDD/DMD/VN-DMS-Self)`
+- **Trạng thái:** `Hoàn thành Đánh giá trên Dữ liệu Công khai thật DMD & YawDD (Còn bổ sung VN-DMS-Self tự quay người Việt)`
 - **Skill áp dụng:** `dms-dataset-collection-labeling`, `dms-adas-event-validation`
 - **Hạng mục:**
-  - [x] Xây dựng `scripts/validate_manifest.py` (kiểm tra 0 rò rỉ `subject-disjoint` & `session-disjoint`), `src/dms/evaluation.py`, `scripts/eval_replay.py`, `scripts/plot_results.py`, `scripts/record_dataset.py` và `data/metadata/consent_log.md`.
-  - [x] Chạy kiểm chứng toàn bộ pipeline đánh giá & 3-way **Ablation Study** trên bộ stress-test tách người 6 tài xế (`manifest_synthetic.csv`, 48 phút `test`) → xuất `benchmarks/results/ablation_report.md` & `reports/figures/ablation_recall_vs_fpr.png` (`31/31 pytest` PASS).
-  - [ ] *(Cần sinh viên thao tác)* Tải tập công khai **YawDD** (IEEE DataPort/Kaggle) và đăng ký tải **DMD** (Vicomtech) vào `data/raw/`.
-  - [ ] *(Cần sinh viên thao tác)* Tự quay tập **VN-DMS-Self** ban ngày trên PC bằng `scripts/record_dataset.py` (và quay thêm tập đêm IR 850nm ở Phase 5 trên RPi 5), rồi chạy lại `scripts/eval_replay.py` trên dữ liệu thật.
+  - [x] Xây dựng `scripts/validate_manifest.py`, `src/dms/evaluation.py`, `scripts/eval_replay.py`, `scripts/plot_results.py`, `scripts/record_dataset.py`, `scripts/prepare_public_datasets.py`, `scripts/extract_public_metrics.py`, `scripts/eval_yawdd.py` và `data/metadata/consent_log.md`.
+  - [x] Giải nén chọn lọc & lập manifest tách người `subject-disjoint` cho **DMD** (`manifest_dmd.csv`: 4 tài xế `val`, 9 tài xế `test` / 37.3 phút, 74 sự kiện mắt + 41 ngáp) và **YawDD** (24 clip cân bằng `Normal/Talking/Yawning`).
+  - [x] Chạy thực tế **MediaPipe Face Landmarker + Ablation Study 3 cấu hình** trên dữ liệu thật **DMD** (`Event Recall` tăng từ `22.6%` → `85.0%`, `DROWSY_EYE` đạt `90.3%`, `YAWN` tăng `45.2%` → `74.2%`) và **YawDD** (`Yawning Recall` đạt `75.0%`, **`Talking FPR = 0.0%`**, **`Normal FPR = 0.0%`**) → xuất `benchmarks/results/dmd/`, `benchmarks/results/yawdd/` & `reports/figures/dmd_ablation_recall_vs_fpr.png`.
+  - [ ] *(Cần sinh viên thao tác)* Tự quay tập **VN-DMS-Self** người Việt bằng `scripts/record_dataset.py` (ngày trên PC + đêm IR 850nm trên RPi 5) để đo chuẩn `FPR/giờ` trên hành trình lái bình thường.
 - **DoD:** Hạ tầng chấm điểm, chống rò rỉ dữ liệu, Ablation Study & xuất biểu đồ đã PASS 100% kiểm thử; sẵn sàng nạp dữ liệu thật 1 lệnh duy nhất.
 
 ---

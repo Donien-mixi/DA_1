@@ -7,13 +7,13 @@
 ## 1. Ảnh chụp Trạng thái Hiện tại (Snapshot)
 
 - **Ngày cập nhật:** `2026-12-26`
-- **Giai đoạn hiện tại:** `Hoàn tất Chặng 1 (Phase 0 → Phase 4 PC-First Code & Eval Harness) — Sẵn sàng test webcam PC, nạp dữ liệu thật & chuyển sang Phase 5 (Raspberry Pi 5)`
+- **Giai đoạn hiện tại:** `Hoàn tất Chặng 1 (Phase 0 → Phase 4 kèm Thực nghiệm Dữ liệu thật DMD & YawDD + Push GitHub) — Còn thiếu VN-DMS-Self tự quay & Phase 5 (Port RPi 5)`
 - **Mốc lớn vừa đạt được:**
-  - Đã hoàn tất **Phase 0 → Phase 4** tuân thủ nghiêm ngặt quy trình kiểm thử khóa bước `dms-verified-build-loop` (`run_step_gate.py` đều `OVERALL: PASS` ở từng chặng).
-  - Dựng hoàn chỉnh `.venv` (CPython 3.11.9), tải `models/face_landmarker.task` (SHA256 đã xác minh), khởi tạo `git init`.
-  - Hoàn thiện toàn bộ lõi `src/dms/` (37 file Python): `capture`, `perception` (MediaPipe + CLAHE/downscale), `geometry` (EAR, Pose-Aware Eye Fusion, Time-Weighted PERCLOS, MAR, Head Pose `solvePnP`, One-Euro Filter), `calibration` (Blink-Immune Auto-Calibration + Fallback), `events` (Monotonic FSM + Hysteresis + Talking Guard + Face-Lost Grace), `alerts`, `logging` (JSONL v1.0 có `"adas_context": null`), `visualization` (HUD) và CLI `app.py`.
-  - Hoàn thiện bộ Phase 4: `validate_manifest.py`, `evaluation.py`, `eval_replay.py`, `plot_results.py`, `record_dataset.py`, `consent_log.md` và tài liệu thiết kế khoa học `reports/architecture_design_da1.md`.
-- **Trạng thái Code / Test:** **`31/31 pytest PASS`**, `compileall` 37 file sạch lỗi, `--smoke-test` sinh thật `logs/events_smoke_test.jsonl`, Ablation Study tổng hợp (48 phút tách người) đã xuất `benchmarks/results/ablation_report.md` & `reports/figures/ablation_recall_vs_fpr.png`.
+  - Đã đẩy sạch toàn bộ dự án `DA_1` lên **`https://github.com/Donien-mixi/DA_1`** (nhánh `main`, đã kiểm định không lọt dữ liệu khuôn mặt/model nặng).
+  - Đã xử lý & trích xuất đặc trưng MediaPipe thực tế cho **40 video thật** (16 phiên **DMD** của 13 tài xế thật + 24 clip cân bằng **YawDD** `Normal/Talking/Yawning`).
+  - Phát hiện và sửa triệt để 3 lỗi thực địa trên tập `val` của DMD (camera xe thật gắn lệch trục `+24°`, hiệu chỉnh dải MediaPipe `EAR`/`MAR`, nâng cấp bộ lọc ngáp trơn `mean(|ΔMAR|)`), khóa vĩnh viễn bằng regression test.
+  - Kết quả thực nghiệm trên tập khóa `test` **DMD** (9 tài xế, 37.3 phút, nhịp 15 FPS): `baseline_frame_count` **22.6%** → `fixed_monotonic` **80.7%** → **`proposed_adaptive` 85.0%** (`DROWSY_EYE` **90.3%**, `YAWN` tăng từ **45.2% → 74.2%**). Trên **YawDD** (24 clip thật): `Yawning Recall` tăng **62.5% → 75.0%** với **`0.0%` báo nhầm** trên toàn bộ clip `Talking` và `Normal`.
+- **Trạng thái Code / Test:** **`32/32 pytest PASS`**, `compileall` 40 file sạch lỗi, `MANIFEST_OK` (0 rò rỉ dữ liệu) trên cả `manifest_synthetic.csv` lẫn `manifest_dmd.csv`.
 
 ---
 
@@ -41,25 +41,22 @@
 | **Loa cảnh báo / Buzzer offline** | Cần chọn & test | Ưu tiên loa USB/3.5mm phát `.wav` qua `aplay` |
 | **Python trên máy Windows PC** | **Đã dựng `.venv` CPython 3.11.9** | Đã cài `mediapipe 0.10.21`, `opencv 4.11`, `onnxruntime 1.32`, `pytest`, `matplotlib`, `pandas` (`check_env_pc.py` PASS) |
 | **Model Landmark (`face_landmarker.task`)** | **Đã tải & xác minh SHA256** | `models/face_landmarker.task` (3.76 MB, float16, chạy offline 100%) |
-| **Git Repository (Private)** | **Đã `git init` cục bộ** | Cần sinh viên tạo repo remote (GitHub private) và `git commit` + `git push` cho 2 thành viên |
+| **Git Repository** | **Đã đồng bộ lên GitHub (`main`)** | `https://github.com/Donien-mixi/DA_1` *(lưu ý: repo hiện đang để Public; `.gitignore` đã chặn sạch toàn bộ video/ảnh khuôn mặt trong `data/raw/`)* |
 | **Backend AI ưu tiên trên RPi 5 CPU** | Chưa benchmark chọn chính | So sánh `MediaPipe Face Landmarker` vs `YuNet + PIPNet-98 ONNX` |
 
 ---
 
-## 4. Việc cần làm tiếp theo (Next Actions — Cần sinh viên thao tác thủ công trước khi sang Phase 5)
+## 4. Việc cần làm tiếp theo (Next Actions)
 
-1. **Chạy thử trực tiếp trên Webcam Laptop Windows để kiểm nghiệm giải thuật & demo cho ThS. Phan Đình Duy:**
+1. **Chạy thử trực tiếp trên Webcam Laptop Windows để demo giải thuật cho ThS. Phan Đình Duy:**
    ```powershell
    $env:PYTHONPATH="src"; .\.venv\Scripts\python.exe -m dms.app --config configs/dev_pc.yaml
    ```
-   *(Phím `c` để recalibrate lại khi đổi người/đeo kính, phím `q` để thoát; bật `alerts.backend: "pc_beep"` trong `configs/dev_pc.yaml` nếu muốn nghe tiếng bíp).*
-2. **Tải dữ liệu thật (`YawDD` / `DMD`) & Tự quay `VN-DMS-Self` (không tự động tải được do yêu cầu đăng nhập/form học thuật & quay mặt thật):**
-   - Xem hướng dẫn tại `data/metadata/README.md` và mẫu đồng thuận tại `data/metadata/consent_log.md`.
-   - Tự quay clip mẫu bằng webcam PC: `.\.venv\Scripts\python.exe scripts\record_dataset.py --subject S01 --lighting day --glasses none`.
-   - Lập `data/metadata/manifest.csv` (`subject-disjoint`), chạy `validate_manifest.py` rồi chạy `eval_replay.py` trên dữ liệu thật.
-3. **Commit & Push lên GitHub Private cho 2 thành viên** (nhớ kiểm tra `git status` không lọt `data/raw/` hay `models/*.task`).
-4. **Chuyển sang Phase 5 (Bring-up Raspberry Pi 5 + Camera NoIR + đèn IR 850nm + Audio `aplay`):**
-   - Dùng `configs/default_rpi5.yaml` + `requirements-rpi5.txt` (`python3 -m venv .venv --system-site-packages`).
+   *(Ngồi nhìn thẳng 8s để Auto-Calibration tự học góc gắn camera + ngưỡng mắt/miệng cá nhân; nhấn `c` hiệu chuẩn lại, `q` thoát).*
+2. **Thu thập tập `VN-DMS-Self` (tài xế người Việt có đồng thuận — mảnh ghép cuối của Phase 4):**
+   - Dùng `.\.venv\Scripts\python.exe scripts\record_dataset.py --subject S01 --lighting day --glasses none` để quay các phiên lái bình thường + liếc gương + nói chuyện + kịch bản nguy hiểm (giúp đo `FPR/giờ` thực tế ở điều kiện lái bình thường, bổ sung cho tập DMD vốn toàn phiên diễn buồn ngủ liên tục).
+3. **Chuyển sang Chặng 2 — Phase 5 (Bring-up Raspberry Pi 5 + Camera NoIR + đèn IR 850nm + Audio `aplay`):**
+   - Trên Raspberry Pi 5: `git clone https://github.com/Donien-mixi/DA_1.git`, tạo `venv --system-site-packages`, cài `requirements-rpi5.txt`, chạy `configs/default_rpi5.yaml` và đo benchmark thực tế (`FPS`, `Latency p50/p95`, nhiệt độ, `vcgencmd get_throttled == 0x0`).
 
 ---
 
@@ -72,6 +69,13 @@
 ---
 
 ## 6. Nhật ký Phiên làm việc (Session Log)
+
+### 2026-12-26 (Cập nhật 4) — Push GitHub & Thực nghiệm MediaPipe trên Dữ liệu thật DMD (13 tài xế) + YawDD (24 clip)
+- **Đã hoàn thành:**
+  - Push toàn bộ repo sạch lên `https://github.com/Donien-mixi/DA_1` (nhánh `main`).
+  - Giải nén chọn lọc 16 phiên `*_rgb_face.mp4` + JSON của DMD (13 tài xế) và trích xuất đặc trưng MediaPipe thật cho 40 video thật (16 DMD + 24 YawDD Mirror).
+  - Sửa 3 lỗi thực địa phát hiện trên tập `val` của DMD (camera lệch trục `+24°`, dải EAR/MAR MediaPipe, bộ lọc ngáp trơn `mean(|ΔMAR|)`), khóa bằng regression tests (`32/32 pytest PASS`).
+  - Xuất báo cáo & biểu đồ thực tế tại `benchmarks/results/dmd/ablation_report.md`, `benchmarks/results/yawdd/yawdd_report.md` và `reports/figures/dmd_ablation_recall_vs_fpr.png`.
 
 ### 2026-12-26 (Cập nhật 3) — Hoàn thành Chặng 1 (Phase 0 → Phase 4 PC-First) qua toàn bộ Cổng Kiểm thử
 - **Đã hoàn thành:**

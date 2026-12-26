@@ -1,0 +1,8 @@
+event_id,event_type,start_sec,end_sec,notes
+1,CALIBRATION,0.0,8.0,Initial baseline
+2,DROWSY_EYE,81.62,83.569,dmd_eyes_close_1.95s
+3,DROWSY_EYE,99.429,101.344,dmd_eyes_close_1.92s
+4,DROWSY_EYE,147.782,149.63,dmd_eyes_close_1.85s
+5,DROWSY_EYE,160.887,163.844,dmd_eyes_close_2.96s
+6,YAWN,51.277,54.704,dmd_yawn_no_hand_3.43s
+7,YAWN,116.599,120.531,dmd_yawn_no_hand_3.93s

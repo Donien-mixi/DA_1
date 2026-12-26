@@ -1,0 +1,29 @@
+# Cấu hình đánh giá định lượng & Ablation Study trên dữ liệu thật DMD (Vicomtech)
+profile: "evaluation_dmd"
+
+manifest_path: "data/metadata/manifest_dmd.csv"
+split_to_evaluate: "test"
+# DMD drowsiness sessions only annotate DROWSY_EYE and YAWN (not head distraction)
+evaluated_event_types:
+  - "DROWSY_EYE"
+  - "YAWN"
+tolerance_sec: 1.5
+fp_merge_window_sec: 3.0
+output_dir: "benchmarks/results/dmd"
+
+ablation_modes:
+  - name: "baseline_frame_count"
+    description: "Ngưỡng cứng + đếm frame (Baseline cũ)"
+    calibration_enabled: false
+    events_mode: "baseline_frame_count"
+    pose_compensation_enabled: false
+  - name: "fixed_monotonic"
+    description: "Ngưỡng cứng + time.monotonic()"
+    calibration_enabled: false
+    events_mode: "fixed_monotonic"
+    pose_compensation_enabled: false
+  - name: "proposed_adaptive"
+    description: "Auto-Calibration + Pose-Aware EAR + One-Euro + Monotonic Hysteresis (Đề xuất)"
+    calibration_enabled: true
+    events_mode: "proposed_adaptive"
+    pose_compensation_enabled: true

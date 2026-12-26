@@ -1,0 +1,4 @@
+event_id,event_type,start_sec,end_sec,notes
+1,CALIBRATION,0.0,8.0,Initial baseline
+2,YAWN,43.985,50.101,dmd_yawn_no_hand_6.12s
+3,YAWN,118.548,123.488,dmd_yawn_no_hand_4.94s

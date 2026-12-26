@@ -75,6 +75,9 @@ class DMSPipeline:
                     profile = self.calibrator.profile
                     yaw_base = profile.yaw_baseline_deg if profile else 0.0
                     ear_th = profile.ear_enter if profile else self.cfg.thresholds_fallback.ear_enter
+                    self.geometry.pose_compensation_enabled = (
+                        self.cfg.events.mode == "proposed_adaptive" and profile is not None
+                    )
 
                     metrics = self.geometry.extract(
                         obs,

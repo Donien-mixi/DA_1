@@ -94,6 +94,7 @@ def run_ablation(eval_cfg_path: Path, base_dms_cfg_path: Path) -> Dict[str, Any]
         raise RuntimeError(f"Manifest failed leakage/integrity check: {errors}")
 
     target_split = str(eval_cfg.get("split_to_evaluate", "test")).lower()
+    evaluated_types = tuple(eval_cfg.get("evaluated_event_types", ("DROWSY_EYE", "YAWN", "DISTRACTION_HEAD")))
     tolerance_sec = float(eval_cfg.get("tolerance_sec", 1.5))
     fp_merge_sec = float(eval_cfg.get("fp_merge_window_sec", 3.0))
     data_root = manifest_path.parent.parent
@@ -149,6 +150,7 @@ def run_ablation(eval_cfg_path: Path, base_dms_cfg_path: Path) -> Dict[str, Any]
                 gt_events,
                 tolerance_sec=tolerance_sec,
                 fp_merge_window_sec=fp_merge_sec,
+                evaluated_types=evaluated_types,
             )
             cres = ClipEvaluationResult(
                 clip_id=clip_id,

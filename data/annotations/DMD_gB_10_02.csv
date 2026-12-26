@@ -1,0 +1,12 @@
+event_id,event_type,start_sec,end_sec,notes
+1,CALIBRATION,0.0,8.0,Initial baseline
+2,DROWSY_EYE,63.239,65.793,dmd_eyes_close_2.55s
+3,DROWSY_EYE,75.47,77.218,dmd_eyes_close_1.75s
+4,DROWSY_EYE,99.462,101.042,dmd_eyes_close_1.58s
+5,DROWSY_EYE,122.715,124.395,dmd_eyes_close_1.68s
+6,DROWSY_EYE,139.315,141.129,dmd_eyes_close_1.81s
+7,DROWSY_EYE,154.906,157.191,dmd_eyes_close_2.28s
+8,DROWSY_EYE,164.684,166.667,dmd_eyes_close_1.98s
+9,YAWN,43.179,49.698,dmd_yawn_no_hand_6.52s
+10,YAWN,118.414,123.017,dmd_yawn_no_hand_4.60s
+11,YAWN,148.69,151.478,dmd_yawn_no_hand_2.79s

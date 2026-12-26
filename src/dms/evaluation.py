@@ -72,19 +72,22 @@ def match_events_to_ground_truth(
     gt_annotations: Sequence[GroundTruthEvent],
     tolerance_sec: float = 1.5,
     fp_merge_window_sec: float = 3.0,
+    evaluated_types: Sequence[str] = EVALUATED_EVENT_TYPES,
 ) -> Tuple[int, int, int, List[float], Dict[str, Dict[str, int]]]:
     """Match predicted DMS alerts against timestamped ground-truth intervals.
 
     Rules (matching dms-dataset-collection-labeling skill):
-      - Only evaluates primary hazard events: DROWSY_EYE, YAWN, DISTRACTION_HEAD.
+      - Evaluates `evaluated_types` (default: DROWSY_EYE, YAWN, DISTRACTION_HEAD;
+        may be restricted to annotated types on datasets like DMD drowsiness).
       - TP: at least one predicted event of same `event_type` occurs in
         [gt.start_sec, gt.end_sec + tolerance_sec]. Detection latency = first_match_ts - gt.start_sec.
       - Unmatched predicted events outside any matching GT interval are clustered by
         `fp_merge_window_sec` per event_type so repeated alerts in one cooldown window count cleanly.
     """
-    gt_hazards = [g for g in gt_annotations if g.event_type in EVALUATED_EVENT_TYPES]
+    active_types = tuple(evaluated_types)
+    gt_hazards = [g for g in gt_annotations if g.event_type in active_types]
     pred_hazards = sorted(
-        [p for p in predicted_events if p.event_type in EVALUATED_EVENT_TYPES],
+        [p for p in predicted_events if p.event_type in active_types],
         key=lambda e: e.monotonic_sec,
     )
 
@@ -169,12 +172,12 @@ def replay_metrics_csv(
                     yaw_val = yaw_raw
 
                 profile_cur = calibrator.profile
-                yaw_base = profile_cur.yaw_baseline_deg if profile_cur else 0.0
-                if pose_compensation_enabled:
+                # Only apply pose-aware eye suppression AFTER yaw_baseline is calibrated
+                if pose_compensation_enabled and profile_cur is not None:
                     ear_pose, eye_valid = fuse_pose_aware_ear(
                         ear_image_left=ear_r,
                         ear_image_right=ear_l,
-                        yaw_delta_deg=yaw_val - yaw_base,
+                        yaw_delta_deg=yaw_val - profile_cur.yaw_baseline_deg,
                         compensation_start_deg=cfg.geometry.pose_yaw_compensation_start_deg,
                         suppress_deg=cfg.geometry.pose_yaw_eye_suppress_deg,
                     )

@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-26T22:23:53",
+  "total_clips": 24,
+  "modes": {
+    "fixed_monotonic": {
+      "stats": {
+        "Yawning": {
+          "total": 8,
+          "yawn_detected": 5
+        },
+        "Talking": {
+          "total": 8,
+          "yawn_detected": 0
+        },
+        "Normal": {
+          "total": 8,
+          "yawn_detected": 0
+        }
+      },
+      "yawning_clip_recall": 0.625,
+      "talking_clip_fpr": 0.0,
+      "normal_clip_fpr": 0.0,
+      "non_yawn_fp_clips": 0
+    },
+    "proposed_adaptive": {
+      "stats": {
+        "Yawning": {
+          "total": 8,
+          "yawn_detected": 6
+        },
+        "Talking": {
+          "total": 8,
+          "yawn_detected": 0
+        },
+        "Normal": {
+          "total": 8,
+          "yawn_detected": 0
+        }
+      },
+      "yawning_clip_recall": 0.75,
+      "talking_clip_fpr": 0.0,
+      "normal_clip_fpr": 0.0,
+      "non_yawn_fp_clips": 0
+    }
+  }
+}

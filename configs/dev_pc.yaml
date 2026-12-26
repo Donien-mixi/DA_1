@@ -31,8 +31,8 @@ geometry:
   one_euro_beta: 0.08
   one_euro_d_cutoff: 1.0
   # Pose-Aware Eye Fusion: tránh báo nhầm nhắm mắt do co ngắn phối cảnh khi liếc gương
-  pose_yaw_compensation_start_deg: 12.0
-  pose_yaw_eye_suppress_deg: 26.0
+  pose_yaw_compensation_start_deg: 14.0
+  pose_yaw_eye_suppress_deg: 36.0
   perclos_window_sec: 60.0
 
 calibration:
@@ -40,17 +40,17 @@ calibration:
   duration_sec: 8.0
   timeout_sec: 15.0
   min_valid_samples: 40
-  max_calib_yaw_deg: 18.0
-  max_calib_pitch_deg: 18.0
+  max_calib_yaw_deg: 38.0
+  max_calib_pitch_deg: 32.0
   ear_trim_low_ratio: 0.15    # Cắt 15% EAR thấp nhất để loại chớp mắt tự nhiên
-  k_ear_enter: 0.74           # Ngưỡng vào trạng thái nhắm mắt = 74% baseline cá nhân
+  k_ear_enter: 0.62           # Ngưỡng vào trạng thái nhắm mắt = 62% baseline MediaPipe cá nhân
   ear_hysteresis_margin: 0.025
-  min_ear_thresh: 0.14
-  max_ear_thresh: 0.27
-  delta_mar_enter: 0.24       # Ngưỡng mở miệng tương đối so với baseline cá nhân
-  mar_hysteresis_margin: 0.05
-  min_mar_thresh: 0.42
-  max_mar_thresh: 0.75
+  min_ear_thresh: 0.12
+  max_ear_thresh: 0.23
+  delta_mar_enter: 0.30       # Ngưỡng mở miệng tương đối so với baseline môi trong MediaPipe
+  mar_hysteresis_margin: 0.06
+  min_mar_thresh: 0.32
+  max_mar_thresh: 0.65
 
 thresholds_fallback:
   ear_enter: 0.21
@@ -67,10 +67,10 @@ thresholds_fallback:
 events:
   mode: "proposed_adaptive"   # baseline_frame_count | fixed_monotonic | proposed_adaptive
   drowsy_eye_duration_sec: 1.5
-  yawn_duration_sec: 2.0
-  # Phân biệt ngáp thật vs nói chuyện: yêu cầu độ ổn định miệng mở (tỷ lệ frame > mar_exit)
+  yawn_duration_sec: 1.7
+  # Phân biệt ngáp thật vs nói chuyện: yêu cầu độ liên tục mở miệng & độ trơn (không giật liên hồi)
   yawn_min_continuity_ratio: 0.85
-  yawn_max_oscillation_std: 0.14
+  yawn_max_oscillation_std: 0.085
   distraction_duration_sec: 2.2
   perclos_alert_threshold: 0.30
   perclos_min_elapsed_sec: 30.0

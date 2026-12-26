@@ -128,17 +128,22 @@ class DMSEventFSM:
         return elapsed_sec >= target_sec
 
     def _is_genuine_yawn(self, profile: CalibrationProfile) -> bool:
-        """Distinguish sustained smooth yawn from oscillating speech/talking."""
+        """Distinguish sustained smooth yawn from oscillating speech/talking.
+
+        A genuine wide yawn smoothly rises and falls (high raw std is normal!),
+        but maintains high continuity above `mar_exit` with low frame-to-frame
+        jitter (mean |dMAR|). Rapid speech produces choppy step-to-step oscillations.
+        """
         if self.cfg.mode != "proposed_adaptive":
             return True
         if len(self._mar_episode_samples) < 5:
             return True
         arr = np.asarray(self._mar_episode_samples, dtype=np.float64)
         continuity = float(np.mean(arr >= profile.mar_exit))
-        oscillation_std = float(np.std(arr))
+        mean_abs_step = float(np.mean(np.abs(np.diff(arr))))
         return (
             continuity >= self.cfg.yawn_min_continuity_ratio
-            and oscillation_std <= self.cfg.yawn_max_oscillation_std
+            and mean_abs_step <= self.cfg.yawn_max_oscillation_std
         )
 
     def update(self, metrics: GeometryMetrics, profile: CalibrationProfile) -> List[DMSEvent]:

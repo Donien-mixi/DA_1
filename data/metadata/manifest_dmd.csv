@@ -1,0 +1,17 @@
+clip_id,subject_id,session_id,split,lighting,glasses,duration_sec,fps,source_relpath,annotation_relpath
+DMD_gA_1_01,DMD_gA_1,DMD_gA_1_s5_2019-03-14_01,val,day,prescription,184.14,29.76,raw/dmd/extracted/dmd/gA/1/s5/gA_1_s5_2019-03-14T14;26;17+01;00_rgb_face.mp4,annotations/DMD_gA_1_01.csv
+DMD_gA_5_01,DMD_gA_5,DMD_gA_5_s5_2019-03-13_01,val,day,prescription,177.65,29.76,raw/dmd/extracted/dmd/gA/5/s5/gA_5_s5_2019-03-13T09;06;49+01;00_rgb_face.mp4,annotations/DMD_gA_5_01.csv
+DMD_gB_10_01,DMD_gB_10,DMD_gB_10_s5_2019-03-12_01,test,day,prescription,203.46,29.76,raw/dmd/extracted/dmd/gB/10/s5/gB_10_s5_2019-03-12T10;35;20+01;00_rgb_face.mp4,annotations/DMD_gB_10_01.csv
+DMD_gB_10_02,DMD_gB_10,DMD_gB_10_s5_2019-03-13_02,test,day,prescription,182.02,29.76,raw/dmd/extracted/dmd/gB/10/s5/gB_10_s5_2019-03-13T14;17;28+01;00_rgb_face.mp4,annotations/DMD_gB_10_02.csv
+DMD_gB_6_01,DMD_gB_6,DMD_gB_6_s5_2019-03-13_01,val,day,prescription,181.79,29.76,raw/dmd/extracted/dmd/gB/6/s5/gB_6_s5_2019-03-13T13;37;11+01;00_rgb_face.mp4,annotations/DMD_gB_6_01.csv
+DMD_gB_7_01,DMD_gB_7,DMD_gB_7_s5_2019-03-13_01,val,day,prescription,181.62,29.76,raw/dmd/extracted/dmd/gB/7/s5/gB_7_s5_2019-03-13T13;55;52+01;00_rgb_face.mp4,annotations/DMD_gB_7_01.csv
+DMD_gB_9_01,DMD_gB_9,DMD_gB_9_s5_2019-03-07_01,test,day,prescription,177.82,29.76,raw/dmd/extracted/dmd/gB/9/s5/gB_9_s5_2019-03-07T16;31;48+01;00_rgb_face.mp4,annotations/DMD_gB_9_01.csv
+DMD_gC_13_01,DMD_gC_13,DMD_gC_13_s5_2019-03-12_01,test,day,prescription,180.78,29.76,raw/dmd/extracted/dmd/gC/13/s5/gC_13_s5_2019-03-12T10;03;00+01;00_rgb_face.mp4,annotations/DMD_gC_13_01.csv
+DMD_gC_14_01,DMD_gC_14,DMD_gC_14_s5_2019-03-12_01,test,day,prescription,187.37,29.76,raw/dmd/extracted/dmd/gC/14/s5/gC_14_s5_2019-03-12T09;18;58+01;00_rgb_face.mp4,annotations/DMD_gC_14_01.csv
+DMD_gE_29_01,DMD_gE_29,DMD_gE_29_s5_2019-03-15_01,test,day,prescription,180.17,29.76,raw/dmd/extracted/dmd/gE/29/s5/gE_29_s5_2019-03-15T13;51;09+01;00_rgb_face.mp4,annotations/DMD_gE_29_01.csv
+DMD_gF_23_01,DMD_gF_23,DMD_gF_23_s5_2019-03-11_01,test,day,prescription,207.39,29.76,raw/dmd/extracted/dmd/gF/23/s5/gF_23_s5_2019-03-11T10;19;19+01;00_rgb_face.mp4,annotations/DMD_gF_23_01.csv
+DMD_gF_23_02,DMD_gF_23,DMD_gF_23_s5_2019-03-14_02,test,day,prescription,192.98,29.76,raw/dmd/extracted/dmd/gF/23/s5/gF_23_s5_2019-03-14T13;49;53+01;00_rgb_face.mp4,annotations/DMD_gF_23_02.csv
+DMD_gZ_33_01,DMD_gZ_33,DMD_gZ_33_s5_2019-04-04_01,test,day,prescription,181.69,29.76,raw/dmd/extracted/dmd/gZ/33/s5/gZ_33_s5_2019-04-04T09;29;07+02;00_rgb_face.mp4,annotations/DMD_gZ_33_01.csv
+DMD_gZ_33_02,DMD_gZ_33,DMD_gZ_33_s5_2019-04-04_02,test,day,prescription,188.78,29.76,raw/dmd/extracted/dmd/gZ/33/s5/gZ_33_s5_2019-04-04T15;02;29+02;00_rgb_face.mp4,annotations/DMD_gZ_33_02.csv
+DMD_gZ_36_01,DMD_gZ_36,DMD_gZ_36_s5_2019-04-09_01,test,day,prescription,181.92,29.76,raw/dmd/extracted/dmd/gZ/36/s5/gZ_36_s5_2019-04-09T10;49;32+02;00_rgb_face.mp4,annotations/DMD_gZ_36_01.csv
+DMD_gZ_37_01,DMD_gZ_37,DMD_gZ_37_s5_2019-04-29_01,test,day,prescription,174.87,29.76,raw/dmd/extracted/dmd/gZ/37/s5/gZ_37_s5_2019-04-29T12;06;35+02;00_rgb_face.mp4,annotations/DMD_gZ_37_01.csv

@@ -116,12 +116,16 @@ def test_talking_oscillation_rejected_while_genuine_yawn_detected() -> None:
         talk_events.extend(fsm_talk.update(_m(t, mar=mar), prof))
     assert [e for e in talk_events if e.event_type == "YAWN"] == []
 
-    # 2) Smooth sustained genuine yawn (MAR ~ 0.68 for 2.4s)
-    fsm_yawn = DMSEventFSM(EventsConfig(mode="proposed_adaptive", yawn_duration_sec=2.0))
+    # 2) Smooth sustained wide genuine yawn (bell curve MAR 0.45 -> 0.90 -> 0.45 over 2.4s)
+    fsm_yawn = DMSEventFSM(EventsConfig(mode="proposed_adaptive", yawn_duration_sec=1.7, yawn_max_oscillation_std=0.085))
     yawn_events = []
     for i in range(90):
         t = i / 30.0
-        mar = 0.68 if (0.3 <= t <= 2.7) else 0.16
+        if 0.3 <= t <= 2.7:
+            prog = (t - 0.3) / 2.4
+            mar = 0.46 + 0.44 * math.sin(math.pi * prog)
+        else:
+            mar = 0.01
         yawn_events.extend(fsm_yawn.update(_m(t, mar=mar), prof))
     assert any(e.event_type == "YAWN" for e in yawn_events)
 

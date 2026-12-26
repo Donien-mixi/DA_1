@@ -29,8 +29,8 @@ geometry:
   one_euro_min_cutoff: 1.0
   one_euro_beta: 0.08
   one_euro_d_cutoff: 1.0
-  pose_yaw_compensation_start_deg: 12.0
-  pose_yaw_eye_suppress_deg: 26.0
+  pose_yaw_compensation_start_deg: 14.0
+  pose_yaw_eye_suppress_deg: 36.0
   perclos_window_sec: 60.0
 
 calibration:
@@ -38,17 +38,17 @@ calibration:
   duration_sec: 8.0
   timeout_sec: 15.0
   min_valid_samples: 40
-  max_calib_yaw_deg: 18.0
-  max_calib_pitch_deg: 18.0
+  max_calib_yaw_deg: 38.0
+  max_calib_pitch_deg: 32.0
   ear_trim_low_ratio: 0.15
-  k_ear_enter: 0.74
+  k_ear_enter: 0.62
   ear_hysteresis_margin: 0.025
-  min_ear_thresh: 0.14
-  max_ear_thresh: 0.27
-  delta_mar_enter: 0.24
-  mar_hysteresis_margin: 0.05
-  min_mar_thresh: 0.42
-  max_mar_thresh: 0.75
+  min_ear_thresh: 0.12
+  max_ear_thresh: 0.23
+  delta_mar_enter: 0.30
+  mar_hysteresis_margin: 0.06
+  min_mar_thresh: 0.32
+  max_mar_thresh: 0.65
 
 thresholds_fallback:
   ear_enter: 0.21
@@ -65,9 +65,9 @@ thresholds_fallback:
 events:
   mode: "proposed_adaptive"
   drowsy_eye_duration_sec: 1.5
-  yawn_duration_sec: 2.0
+  yawn_duration_sec: 1.7
   yawn_min_continuity_ratio: 0.85
-  yawn_max_oscillation_std: 0.14
+  yawn_max_oscillation_std: 0.085
   distraction_duration_sec: 2.2
   perclos_alert_threshold: 0.30
   perclos_min_elapsed_sec: 30.0
